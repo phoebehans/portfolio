@@ -1,0 +1,276 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0f1c;
+    color: #e6edf3;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+    position: fixed;
+    width: 100%;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 15, 28, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* NAV */
+.navbar {
+    display: flex;
+}
+
+.navbar a {
+    margin-left: 30px;
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #00d4ff;
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+section {
+    padding: 120px 10%;
+}
+
+/* HERO */
+.home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.home-content h1 {
+    font-size: 52px;
+    font-weight: 700;
+    max-width: 600px;
+}
+
+.home-content h3 {
+    color: #00d4ff;
+    margin: 10px 0;
+}
+
+.home-content p {
+    max-width: 500px;
+    color: #aaa;
+}
+
+/* BUTTONS */
+.btn-box {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.btn-box a {
+    position: relative;
+    padding: 12px 30px;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: 0.3s;
+}
+
+/* animation slide */
+.btn-box a::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 100%;
+    background: #00d4ff;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    transition: 0.4s ease;
+}
+
+.btn-box a:hover::before {
+    width: 100%;
+}
+
+.btn-box a:hover {
+    color: #0a0f1c;
+}
+
+/* TITRES */
+h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* ABOUT */
+.about p {
+    max-width: 700px;
+    color: #aaa;
+}
+
+/* SKILLS */
+.skills-container {
+    display: flex;
+    gap: 20px;
+}
+
+.skill {
+    padding: 15px 25px;
+    border: 1px solid #222;
+    background: #111827;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    transform: translateY(-5px);
+    border-color: #00d4ff;
+}
+
+/* PORTFOLIO */
+.portfolio-container {
+    display: flex;
+    gap: 25px;
+}
+
+.project {
+    padding: 25px;
+    background: #111827;
+    border: 1px solid #222;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.project h3 {
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #aaa;
+}
+
+.project a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+}
+
+/* CONTACT */
+.contact p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #00d4ff;
+    color: #0a0f1c;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #05080f;
+    color: #666;
+}
+
+/* ANIMATIONS */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+        color: white;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: #0a0f1c;
+        flex-direction: column;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 20px 0;
+    }
+
+    .navbar.active {
+        left: 0;
+    }
+
+    .home-content h1 {
+        font-size: 32px;
+    }
+
+    .skills-container,
+    .portfolio-container {
+        flex-direction: column;
+    }
+
+    .project {
+        width: 100%;
+    }
+
+    .btn-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
